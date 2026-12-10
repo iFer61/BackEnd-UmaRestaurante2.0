@@ -1,0 +1,46 @@
+package com.umarestaurante.backend.model;
+
+import jakarta.persistence.*;
+import lombok.*;
+
+import java.math.BigDecimal;
+
+/**
+ * Producto del catálogo del menú (platos, bebidas, postres...).
+ * Tabla: menu_productos
+ */
+@Entity
+@Table(name = "menu_productos")
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+public class Producto {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id_producto")
+    private Long id;
+
+    @Column(nullable = false, length = 100)
+    private String nombre;
+
+    @Column(length = 500)
+    private String descripcion;
+
+    @Column(nullable = false, precision = 10, scale = 2)
+    private BigDecimal precio;
+
+    /** Ej.: ENTRADA, PLATO_FUERTE, BEBIDA, POSTRE */
+    @Column(nullable = false, length = 50)
+    private String categoria;
+
+    @Column(name = "imagen_url", length = 255)
+    private String imagenUrl;
+
+    @Builder.Default
+    @Column(nullable = false)
+    private Boolean disponible = true;
+}
+
